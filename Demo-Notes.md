@@ -8,6 +8,59 @@ What problem are we trying to solve:
 
 demonstrate a sample condition and what it translated to. Show that there is a lot of JSON and curly braces are impossible to count
 
+SELECT:
+```
+    ((f4=977) and f5>=555) and (f6>6 or f7<=2)
+    or f8 between 7 and 20
+```
+
+Becomes:
+
+```
+    "$match": {
+      "$or": [
+        {
+          "$and": [
+            {
+              "$eq": {
+                "f4": 977
+              }
+            },
+            {
+              "$gte": {
+                "f5": 555
+              }
+            },
+            {
+              "$or": [
+                {
+                  "$gt": {
+                    "f6": 6
+                  }
+                },
+                {
+                  "$lte": {
+                    "f7": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "f8": {
+            "$gte": 7,
+            "$lte": 20
+          }
+        }
+      ]
+    }
+  },
+
+```
+
+
+
 What this tool is not:
 
 - not a universal converter
