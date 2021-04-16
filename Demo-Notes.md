@@ -80,9 +80,9 @@ Demo:
 - explain elements
 - erase pre-filled sql and demo:
 
-    select name from users
+`select name from users`
 
-    select name = first + ' ' + last from users
+`select name = first + ' ' + last from users`
 
 - demonstrate how code is generated with "$concat" because there is text element, if there was a number, it would have used $add:
 
