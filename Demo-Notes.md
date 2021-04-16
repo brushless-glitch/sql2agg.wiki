@@ -84,10 +84,11 @@ select name from users
 
 select name = first + ' ' + last from users
 - demonstrate how code is generated with "$concat" because there is text element, if there was a number, it would have used $add:
-select total = price + tax from orders
 
-select count(*) from table group by field
-select count(*), max(price) from orders group by store, category
+`select total = price + tax from orders`
+
+    select count(*) from table group by field
+    select count(*), max(price) from orders group by store, category
 
 - demo expressions in group by
 - demo expressions in select
